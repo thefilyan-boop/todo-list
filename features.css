@@ -1,0 +1,21 @@
+.board-tools{display:flex;align-items:center;gap:8px;margin-top:16px}
+.search-box{display:flex;min-width:170px;height:36px;flex:1;align-items:center;gap:7px;padding:0 10px;border:1px solid #e8eaf0;border-radius:8px;background:#fbfbfd;color:#989eaa;font-size:17px}
+.search-box:focus-within{border-color:#bcb5fa;box-shadow:0 0 0 3px #6857e812}
+.search-box input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:var(--ink);font-size:11px}
+.search-box input::placeholder{color:#a1a6b1}
+.search-box input::-webkit-search-cancel-button{cursor:pointer}
+.toolbar-select{height:36px;max-width:160px;padding:0 9px;border:1px solid #e8eaf0;border-radius:8px;background:#fbfbfd;color:#717785;font-size:10px}
+.backup-tools{display:flex;gap:5px;margin-left:auto}
+.utility-button{height:34px;padding:0 9px;border:1px solid #e8eaf0;border-radius:7px;background:#fff;color:#747a88;font-size:10px;font-weight:600;white-space:nowrap;transition:background .18s,border .18s}
+.utility-button:hover{border-color:#cfc9fb;background:#f7f5ff;color:#5e4ce0}
+.filter-empty{margin:8px 0 0;padding:13px;border:1px dashed #e2e4eb;border-radius:8px;color:#9298a6;font-size:11px;text-align:center}
+.task-edit{display:flex;flex-direction:column;gap:6px;margin:0 0 11px}
+.task-edit input{width:100%;min-height:32px;padding:6px 8px;border:1px solid #e8eaf0;border-radius:6px;outline:0;color:#444957;font-size:10px}
+.task-edit input:focus{border-color:#bcb5fa}
+.task-edit button{align-self:flex-end;padding:6px 9px;border:0;border-radius:6px;background:#6857e8;color:#fff;font-size:9px;font-weight:600}
+.menu-label select.status-select{background-image:none}
+.toast{position:fixed;z-index:20;right:20px;bottom:20px;display:flex;max-width:calc(100vw - 32px);align-items:center;gap:18px;padding:11px 13px;border:1px solid #e8eaf0;border-radius:10px;background:#292d39;color:#fff;box-shadow:0 8px 30px #1c203333;font-size:11px;animation:arrive .18s ease-out}
+.toast[hidden]{display:none}
+.toast button{padding:5px 8px;border:0;border-radius:6px;background:#fff;color:#5647d5;font-size:10px;font-weight:700}
+.toast button[hidden]{display:none}
+@media(max-width:680px){.board-tools{display:grid;grid-template-columns:1fr 1fr}.search-box{grid-column:1/-1}.toolbar-select{max-width:none;width:100%}.backup-tools{justify-content:flex-end;margin-left:0}.utility-button{flex:1}.toast{right:12px;bottom:12px}}

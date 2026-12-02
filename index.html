@@ -6,6 +6,7 @@
   <meta name="theme-color" content="#f6f7fb">
   <title>Мои задачи</title>
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="features.css">
   <script src="app.js" defer></script>
 </head>
 <body>
@@ -25,6 +26,19 @@
         <input id="task-input" name="task" type="text" placeholder="Что нужно сделать?" maxlength="160" autocomplete="off" required>
         <button class="add-button" type="submit"><span>Добавить</span><span class="button-arrow" aria-hidden="true">↗</span></button>
       </form>
+      <div class="board-tools" aria-label="Поиск и фильтры">
+        <label class="search-box" for="task-search"><span aria-hidden="true">⌕</span><input id="task-search" type="search" placeholder="Найти задачу" autocomplete="off"><span class="sr-only">Поиск по задачам</span></label>
+        <label class="sr-only" for="priority-filter">Фильтр по приоритету</label>
+        <select id="priority-filter" class="toolbar-select"><option value="all">Любой приоритет</option><option value="low">🟢 Не горит</option><option value="medium">🟡 Средний</option><option value="high">🔴 Супер срочно</option></select>
+        <label class="sr-only" for="deadline-filter">Фильтр по сроку</label>
+        <select id="deadline-filter" class="toolbar-select"><option value="all">Любой срок</option><option value="today">На сегодня</option><option value="week">7 дней</option><option value="overdue">Просрочено</option><option value="none">Без дедлайна</option></select>
+        <div class="backup-tools">
+          <button class="utility-button" id="export-data" type="button" title="Скачать резервную копию">Экспорт</button>
+          <button class="utility-button" id="import-trigger" type="button" title="Восстановить из копии">Импорт</button>
+          <input id="import-file" type="file" accept="application/json,.json" hidden>
+        </div>
+      </div>
+      <p class="filter-empty" id="filter-empty" hidden>По этим условиям ничего не найдено.</p>
       <div class="board" id="board">
         <section class="column" data-status="inbox" aria-label="Входящие задачи">
           <header class="column-heading"><span class="column-dot inbox-dot"></span><h2>Входящие</h2><span class="column-count" data-count="inbox">0</span></header>
@@ -49,6 +63,9 @@
       </footer>
     </section>
     <p class="local-note"><span aria-hidden="true">◈</span> Твои задачи сохранены в этом браузере</p>
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden>
+      <span id="toast-message"></span><button id="undo-delete" type="button">Отменить</button>
+    </div>
   </main>
 </body>
 </html>
