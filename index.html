@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7fb">
+  <title>Мои задачи</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Мои задачи — главная"><span class="brand-mark" aria-hidden="true">✓</span><span>лист<span class="brand-light"> дел</span></span></a>
+      <span class="date-label" id="today"></span>
+    </header>
+    <section class="intro" aria-labelledby="page-title">
+      <p class="eyebrow">ТВОЙ ПЛАН НА СЕГОДНЯ</p>
+      <h1 id="page-title">Мои задачи<span class="title-dot">.</span></h1>
+      <p class="subtitle">Добавляй идеи, расставляй приоритеты, двигайся в своём темпе.</p>
+    </section>
+    <section class="todo-card" aria-label="Доска задач">
+      <form class="add-form" id="add-form">
+        <label class="sr-only" for="task-input">Новая задача</label><span class="input-plus" aria-hidden="true">＋</span>
+        <input id="task-input" name="task" type="text" placeholder="Что нужно сделать?" maxlength="160" autocomplete="off" required>
+        <button class="add-button" type="submit"><span>Добавить</span><span class="button-arrow" aria-hidden="true">↗</span></button>
+      </form>
+      <div class="board" id="board">
+        <section class="column" data-status="inbox" aria-label="Входящие задачи">
+          <header class="column-heading"><span class="column-dot inbox-dot"></span><h2>Входящие</h2><span class="column-count" data-count="inbox">0</span></header>
+          <div class="task-list" data-list="inbox"></div>
+          <p class="column-hint">Новые задачи появятся здесь</p>
+        </section>
+        <section class="column" data-status="active" aria-label="Задачи в процессе">
+          <header class="column-heading"><span class="column-dot active-dot"></span><h2>В процессе</h2><span class="column-count" data-count="active">0</span></header>
+          <div class="task-list" data-list="active"></div>
+          <p class="column-hint">Перетащи сюда задачу, когда начнёшь</p>
+        </section>
+        <section class="column" data-status="done" aria-label="Выполненные задачи">
+          <header class="column-heading"><span class="column-dot done-dot"></span><h2>Готово</h2><span class="column-count" data-count="done">0</span></header>
+          <div class="task-list" data-list="done"></div>
+          <p class="column-hint">Выполненные задачи появятся здесь</p>
+        </section>
+      </div>
+      <footer class="card-footer">
+        <span class="progress-copy" id="progress-copy">Ты справишься!</span>
+        <div class="progress-track" role="progressbar" aria-label="Прогресс выполнения" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="progress-bar" id="progress-bar"></span></div>
+        <span class="progress-percent" id="progress-percent">0%</span>
+      </footer>
+    </section>
+    <p class="local-note"><span aria-hidden="true">◈</span> Твои задачи сохранены в этом браузере</p>
+  </main>
+</body>
+</html>
