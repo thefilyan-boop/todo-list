@@ -4,10 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f6f7fb">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; connect-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'">
   <title>Мои задачи</title>
-  <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="features.css">
-  <script src="app.js" defer></script>
+  <link rel="stylesheet" href="styles.css?v=20261206">
+  <link rel="stylesheet" href="features.css?v=20261206">
+  <script src="app.js?v=20261206" defer></script>
 </head>
 <body>
   <main class="app-shell">
@@ -20,10 +22,43 @@
       <h1 id="page-title">Мои задачи<span class="title-dot">.</span></h1>
       <p class="subtitle">Добавляй идеи, расставляй приоритеты, двигайся в своём темпе.</p>
     </section>
-    <section class="todo-card" aria-label="Доска задач">
+    <section class="auth-card" id="auth-panel" aria-labelledby="auth-title">
+      <h2 id="auth-title">Войди или создай аккаунт</h2>
+      <p class="auth-copy">Задачи хранятся на сервере и доступны только тебе и участникам выбранной группы.</p>
+      <div class="auth-tabs" role="tablist" aria-label="Вход или регистрация">
+        <button type="button" class="auth-tab is-active" id="show-login" role="tab" aria-selected="true">Вход</button>
+        <button type="button" class="auth-tab" id="show-register" role="tab" aria-selected="false">Регистрация</button>
+      </div>
+      <form class="auth-form" id="login-form">
+        <label class="auth-field">Почта<input type="email" name="email" autocomplete="email" maxlength="190" required></label>
+        <label class="auth-field">Пароль<input type="password" name="password" autocomplete="current-password" maxlength="72" required></label>
+        <button class="add-button" type="submit">Войти</button>
+      </form>
+      <form class="auth-form" id="register-form" hidden>
+        <label class="auth-field">Ник<input type="text" name="nickname" autocomplete="nickname" minlength="3" maxlength="24" required></label>
+        <label class="auth-field">Почта<input type="email" name="email" autocomplete="email" maxlength="190" required></label>
+        <label class="auth-field">Пароль<input type="password" name="password" autocomplete="new-password" minlength="10" maxlength="72" required></label>
+        <button class="add-button" type="submit">Создать аккаунт</button>
+      </form>
+      <p class="auth-message" id="auth-message" role="status" aria-live="polite"></p>
+    </section>
+    <section class="workspace" id="workspace" hidden>
+      <div class="group-toolbar">
+        <label class="group-picker-label" for="group-picker">Рабочая группа</label>
+        <select id="group-picker" aria-label="Рабочая группа"></select>
+        <button class="utility-button" id="create-group" type="button">Новая группа</button>
+        <button class="utility-button" id="invite-member" type="button">Пригласить</button>
+        <span class="signed-in-as" id="signed-in-as"></span>
+        <button class="utility-button" id="logout" type="button">Выйти</button>
+      </div>
+      <p class="group-members" id="group-members"></p>
+      <p class="group-share-hint" id="group-share-hint" hidden>Пока в группе только вы. Чтобы видеть общие задачи, пригласите участника в эту группу.</p>
+    </section>
+    <section class="todo-card" id="todo-card" aria-label="Доска задач" hidden>
       <form class="add-form" id="add-form">
         <label class="sr-only" for="task-input">Новая задача</label><span class="input-plus" aria-hidden="true">＋</span>
         <input id="task-input" name="task" type="text" placeholder="Что нужно сделать?" maxlength="160" autocomplete="off" required>
+        <label class="sr-only" for="assignee-picker">Кому назначить</label><select class="assignee-picker" id="assignee-picker" aria-label="Кому назначить задачу"></select>
         <button class="add-button" type="submit"><span>Добавить</span><span class="button-arrow" aria-hidden="true">↗</span></button>
       </form>
       <div class="board-tools" aria-label="Поиск и фильтры">
@@ -62,10 +97,46 @@
         <span class="progress-percent" id="progress-percent">0%</span>
       </footer>
     </section>
-    <p class="local-note"><span aria-hidden="true">◈</span> Твои задачи сохранены в этом браузере</p>
+    <p class="local-note" id="storage-note" hidden><span aria-hidden="true">◈</span> Задачи хранятся в базе данных</p>
     <div class="toast" id="toast" role="status" aria-live="polite" hidden>
       <span id="toast-message"></span><button id="undo-delete" type="button">Отменить</button>
     </div>
   </main>
+  <dialog id="group-dialog" class="app-dialog">
+    <form method="dialog" class="dialog-close-form"><button class="dialog-close" aria-label="Закрыть">×</button></form>
+    <h2 id="group-dialog-title">Новая группа</h2>
+    <form id="group-form" class="dialog-form">
+      <label class="auth-field" id="group-name-label">Название группы<input id="group-name" maxlength="60" required></label>
+      <p id="invite-result" class="invite-result" hidden></p>
+      <button class="add-button" id="group-submit" type="submit">Создать</button>
+    </form>
+  </dialog>
+  <dialog id="task-dialog" class="app-dialog task-dialog">
+    <form method="dialog" class="dialog-close-form"><button class="dialog-close" aria-label="Закрыть">×</button></form>
+    <p class="eyebrow task-dialog-eyebrow">ЗАДАЧА КОМАНДЫ</p>
+    <h2 id="task-dialog-title"></h2>
+    <div class="task-dialog-columns">
+      <section class="task-detail-section" aria-labelledby="subtasks-heading">
+        <div class="detail-heading"><h3 id="subtasks-heading">Подзадачи</h3><span id="subtask-progress">0 / 0</span></div>
+        <form class="detail-form" id="subtask-form">
+          <label class="sr-only" for="subtask-input">Новая подзадача</label>
+          <input id="subtask-input" maxlength="160" placeholder="Разбить на шаги…" required>
+          <button class="add-button" type="submit" aria-label="Добавить подзадачу">＋</button>
+        </form>
+        <ul class="detail-list" id="subtask-list"></ul>
+        <p class="detail-empty" id="subtask-empty">Пока нет подзадач.</p>
+      </section>
+      <section class="task-detail-section" aria-labelledby="comments-heading">
+        <div class="detail-heading"><h3 id="comments-heading">Обсуждение</h3><span>Видно группе</span></div>
+        <ul class="detail-list comment-list" id="comment-list"></ul>
+        <p class="detail-empty" id="comment-empty">Напишите первый комментарий.</p>
+        <form class="comment-form" id="comment-form">
+          <label class="sr-only" for="comment-input">Ваш комментарий</label>
+          <textarea id="comment-input" maxlength="2000" placeholder="Опишите ошибку или предложите решение…" required></textarea>
+          <button class="add-button" type="submit">Отправить</button>
+        </form>
+      </section>
+    </div>
+  </dialog>
 </body>
 </html>

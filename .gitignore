@@ -1,0 +1,3 @@
+# Local/private deployment config. Keep real DB credentials outside htdocs and Git.
+todo-db-config.php
+config.local.php
